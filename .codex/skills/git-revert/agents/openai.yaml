@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git 撤销提交"
+  short_description: "使用 git revert 创建新提交以撤销指定提交的改动"
+  default_prompt: "使用 $git-revert 撤销指定提交的改动。"

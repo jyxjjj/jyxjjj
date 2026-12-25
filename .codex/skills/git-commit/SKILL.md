@@ -1,9 +1,13 @@
 ---
 name: git-commit
-description: "按自定义 Conventional Commits 规范生成、审查提交信息或执行提交；根据远程 URL 选择中英文，正文尽可能多列出独立改动。"
+description: "按自定义 Conventional Commits 规范生成、审查提交信息或执行提交，根据远程 URL 选择中英文，正文尽可能多列出独立改动。执行 git merge 或 git revert 时不使用本技能。"
 ---
 
 # Conventional Commits
+
+## 执行限制
+
+- 执行 `git merge` 或 `git revert` 时，禁止使用 `--no-commit` 和本技能
 
 ## 消息语言
 
