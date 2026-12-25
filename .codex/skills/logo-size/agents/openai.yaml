@@ -1,0 +1,4 @@
+interface:
+  display_name: "Logo 尺寸与产物"
+  short_description: "统一 Logo 素材、图片变体、平台图标与生成脚本的尺寸和交付结构"
+  default_prompt: "使用 $logo-size 整理 Logo 素材、图片变体、平台图标及生成脚本。"

@@ -1,0 +1,51 @@
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+[core]
+    eol = lf
+    autocrlf = input
+    safecrlf = true
+    filemode = false
+    bare = false
+    repositoryformatversion = 0
+    logallrefupdates = true
+    ignorecase = false
+    precomposeunicode = true
+[color]
+    ui = auto
+[init]
+    defaultBranch = main
+[user]
+    name = jyxjjj
+    email = 773933146@qq.com
+    signingKey = BABCAA7C9828DEE5
+[gpg]
+    program = /usr/local/bin/gpg
+[commit]
+    gpgSign = true
+[tag]
+    gpgSign = true
+    forceSignAnnotated = true
+[pull]
+    rebase = true
+[alias]
+    s = "!git status"
+    f = "!git fetch"
+    a = "!git add -A"
+    c = "!git commit -S -m \"chore(default): 📝 Commit at $(date '+%Y-%m-%d %H:%M:%S')\""
+    p = "!git push"
+    ac = "!git a && git c"
+    cp = "!git c && git p"
+    acp = "!git a && git c && git p"
+    t = "!git tag -s"
+    d = "!git diff"
+    maintain = "!git reflog expire --expire=now --all && git gc --prune=now && git fsck --full --unreachable && git gc --prune=now"
+    e = "!code .git/config"
+    clearconfig = "!> .git/config"
+    clearhooks = "!rm -f .git/hooks/*"
+    l = "!git log --color --date=format:'%Y-%m-%d %H:%M:%S' --pretty=format:'%C(yellow)================================================================%C(reset)\n%C(cyan)[%ad] [%H]%d%C(reset)\n%C(green)%an <%ae>%C(reset)\n%C(magenta)%s%C(reset)\n%b\n'"
+    new = "!git init && git clearconfig && git clearhooks && git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*' && git config branch.main.remote origin && git config branch.main.merge refs/heads/main"
+    url = "!git config remote.origin.url"
+
