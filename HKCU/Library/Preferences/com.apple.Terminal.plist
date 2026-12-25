@@ -8,45 +8,11 @@
 	<integer>2</integer>
 	<key>HasMigratedDefaults</key>
 	<true/>
-	<key>NSColorPanelMode</key>
-	<string>1</string>
-	<key>NSColorPickerPageableNameListDefaults</key>
-	<string>1System</string>
-	<key>NSColorPickerPreferredRGBEntryMode</key>
-	<integer>2</integer>
-	<key>NSColorPickerSlidersDefaults</key>
-	<string>1</string>
-	<key>NSFontPanelAttributes</key>
-	<string>1, 4</string>
-	<key>NSNavPanelExpandedSizeForOpenMode</key>
-	<string>{800, 448}</string>
-	<key>NSNavPanelExpandedSizeForSaveMode</key>
-	<string>{880, 448}</string>
-	<key>NSNavPanelExpandedStateForSaveMode</key>
-	<true/>
-	<key>NSSplitView Subview Frames NSColorPanelSplitView</key>
-	<array>
-		<string>0.000000, 0.000000, 255.000000, 440.000000, NO, NO</string>
-		<string>0.000000, 441.000000, 255.000000, 43.000000, NO, NO</string>
-	</array>
-	<key>NSToolbar Configuration com.apple.NSColorPanel</key>
-	<dict>
-		<key>TB Is Shown</key>
-		<integer>1</integer>
-	</dict>
 	<key>NSUserKeyEquivalents</key>
 	<dict>
 		<key>Terminal</key>
 		<string>~^$t</string>
 	</dict>
-	<key>NSWindow Frame NSColorPanel</key>
-	<string>1084 184 275 475 0 0 2560 1409 </string>
-	<key>NSWindow Frame NSFontPanel</key>
-	<string>942 232 689 482 0 0 2560 1409 </string>
-	<key>NSWindow Frame NSNavPanelAutosaveName</key>
-	<string>1318 214 800 448 0 0 2560 1409 </string>
-	<key>NSWindow Frame New Command Panel</key>
-	<string>471 667 499 128 0 0 2560 1415 </string>
 	<key>ProfileCurrentVersion</key>
 	<real>2.0899999999999999</real>
 	<key>SecureKeyboardEntry</key>
@@ -62,10 +28,6 @@
 		<integer>10</integer>
 		<integer>2348810496</integer>
 	</array>
-	<key>TTAppPreferences Selected Tab</key>
-	<integer>1</integer>
-	<key>TTInspector Selected Pane</key>
-	<string>Info</string>
 	<key>Window Settings</key>
 	<dict>
 		<key>DESMG</key>

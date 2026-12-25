@@ -18,6 +18,7 @@ function writedefaults() {
     defaults write com.apple.finder ShowStatusBar -bool TRUE &
     defaults write com.apple.finder _FXShowPosixPathInTitle -bool TRUE &
     defaults write com.apple.Dock autohide-delay -float 0 &
+    defaults write com.apple.intelligenceplatform isGraphStoreManuallyOverridden -bool TRUE &
 }
 
 function lslaunch() {

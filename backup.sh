@@ -2,21 +2,7 @@
 
 set -e
 
-unalias rsync
-alias rsync='rsync -cDhlrtUz'
-
 BASE_DIR=$HOME/www/UserConfigs
-
-defaults delete com.apple.terminal NSOSPLastRootDirectory 2>/dev/null || true
-defaults delete com.apple.terminal LastTerminalStartTime 2>/dev/null || true
-defaults delete com.apple.terminal TTSettingsSnapshotSent 2>/dev/null || true
-defaults delete com.apple.terminal "NSWindow Frame TTAppPreferences" 2>/dev/null || true
-defaults delete com.apple.terminal "NSWindow Frame TTInspector" 2>/dev/null || true
-defaults delete com.apple.terminal "NSWindow Frame TTWindow" 2>/dev/null || true
-defaults delete com.apple.terminal "NSWindow Frame TTWindow DESMG" 2>/dev/null || true
-defaults delete com.apple.terminal "NSWindow Frame TTWindow Novel" 2>/dev/null || true
-defaults delete com.apple.terminal "NSWindowTabbingShoudShowTabBarKey-TTWindow-TTWindowController-TTWindowController-VT-FS" 2>/dev/null || true
-plutil -convert xml1 $HOME/Library/Preferences/com.apple.Terminal.plist -o $HOME/Library/Preferences/com.apple.Terminal.plist
 
 rsync $HOME/.zshrc $BASE_DIR/.zshrc
 rsync --delete $HOME/zshrc.d/ $BASE_DIR/zshrc.d/
@@ -42,7 +28,51 @@ rsync $HOME/.npmrc $BASE_DIR/.npmrc
 
 rsync $HOME/www/JetBrains/*.app.vmoptions $BASE_DIR/JetBrains
 
-rsync $HOME/Library/Preferences/com.apple.Terminal.plist $BASE_DIR/HKCU/Library/Preferences/com.apple.Terminal.plist
+osascript -l JavaScript - "$HOME/Library/Preferences/com.apple.Terminal.plist" "$BASE_DIR/HKCU/Library/Preferences/com.apple.Terminal.plist" <<'JXA'
+ObjC.import('Foundation')
+
+function run([source, target]) {
+    const plist = $.NSMutableDictionary.dictionaryWithContentsOfFile(source)
+    plist.removeObjectsForKeys(
+        $(
+            [
+                'NSOSPLastRootDirectory',
+                'LastTerminalStartTime',
+                'TTSettingsSnapshotSent',
+                'NSWindow Frame TTAppPreferences',
+                'NSWindow Frame TTInspector',
+                'NSWindow Frame TTWindow',
+                'NSWindow Frame TTWindow DESMG',
+                'NSWindow Frame TTWindow Novel',
+                'NSWindowTabbingShoudShowTabBarKey-TTWindow-TTWindowController-TTWindowController-VT-FS',
+                'TTAppPreferences Selected Tab',
+                'TTInspector Selected Pane',
+                'NSWindow Frame NSColorPanel',
+                'NSWindow Frame NSFontPanel',
+                'NSWindow Frame NSNavPanelAutosaveName',
+                'NSWindow Frame New Command Panel',
+                'NSNavPanelExpandedSizeForOpenMode',
+                'NSNavPanelExpandedSizeForSaveMode',
+                'NSNavPanelExpandedStateForSaveMode',
+                'NSSplitView Subview Frames NSColorPanelSplitView',
+                'NSColorPanelMode',
+                'NSColorPickerPageableNameListDefaults',
+                'NSColorPickerPreferredRGBEntryMode',
+                'NSColorPickerSlidersDefaults',
+                'NSFontPanelAttributes',
+                'NSToolbar Configuration com.apple.NSColorPanel'
+            ]
+        )
+    )
+
+    const xml = $.NSPropertyListSerialization.dataWithPropertyListFormatOptionsError(plist, $.NSPropertyListXMLFormat_v1_0, 0, null)
+    if (!xml.isEqualToData($.NSData.dataWithContentsOfFile(target))) {
+        if (!xml.writeToFileAtomically(target, true)) {
+            throw Error('Failed to write ' + target)
+        }
+    }
+}
+JXA
 
 rsync --delete $HOME/Library/Services/ $BASE_DIR/HKCU/Library/Services/
 
